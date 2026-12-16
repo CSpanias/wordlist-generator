@@ -1,0 +1,19 @@
+# Generated wordlists and test output
+*.txt
+!example-words.txt
+
+# Generated files
+*.egg-info/
+dist/
+build/
+__pycache__/
+*.pyc
+site/
+.pytest_cache/
+.venv/
+
+# Documentation
+!README.md
+!docs/
+!docs/*.md
+!docs/images/

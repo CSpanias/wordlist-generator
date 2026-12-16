@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wordlist-generator"
+version = "1.0.0"
+description = "Target-specific candidate wordlist generator for authorized password assessments"
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "rich-argparse>=1.7.1",
+]
+
+[project.scripts]
+wordlist-generator = "cli.main:main"
+
+[tool.setuptools.packages.find]
+include = [
+    "cli",
+    "common",
+    "wordlist_generator",
+]
+
+[project.optional-dependencies]
+docs = [
+    "mkdocs-material",
+    "mkdocs-glightbox",
+]
