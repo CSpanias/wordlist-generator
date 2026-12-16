@@ -29,7 +29,23 @@ wordlist-generator \
 | `--no-case-variants` | Disable lower/Capitalised/UPPER variants |
 | `--no-leet` | Disable leetspeak variants |
 | `--no-common-passwords` | Exclude the bundled generic password list |
+| `--exhaustive` | Generate all variants, sorted alphabetically, instead of the compact list |
+| `--min-length` | Discard candidates shorter than this length |
+| `--max-length` | Discard candidates longer than this length |
+| `--require-complexity` | Require three of four AD-style character categories |
 | `-O, --output` | Output wordlist path (default: `wordlist.txt`) |
+
+## Compact and exhaustive lists
+
+By default, the tool outputs at most 50 deduplicated candidates after applying the policy filter. It heuristically prioritizes the supplied spelling, newer years and configured suffixes, and spreads each pattern across the selected terms before trying other case or leetspeak variants. This ordering is a starting point, not a measured likelihood of success. With a cap, some requested terms or variants may not appear.
+
+Use `--exhaustive` for the previous uncapped, alphabetically sorted expansion. It can produce thousands of candidates:
+
+```bash
+wordlist-generator -C Northwind --seasons --months --exhaustive -O full-wordlist.txt
+```
+
+Neither 50 candidates nor any other list size is a safe number of attempts. Review the list and choose attempts based on the applicable lockout policies and engagement rules.
 
 ## Recognised industries
 
@@ -62,7 +78,7 @@ wordlist-generator \
 
 ## Re-running for the same target
 
-The output is deduplicated and sorted on every run, so re-running against the same target with updated options is safe and will not accumulate duplicate entries from previous runs.
+The output is deduplicated and overwritten on every run, so re-running against the same target with updated options will not accumulate entries from previous runs.
 
 ## After generating
 

@@ -25,7 +25,10 @@ Generic breach-derived wordlists rarely reflect how a specific organisation actu
 * Optional seasonal/monthly terms
 * A bundled, small set of generic passwords seen across most engagements
 * Password policy filtering (minimum/maximum length, AD-style 3-of-4 complexity)
-* Deduplicated, sorted, idempotent output (safe to re-run without accumulating duplicates)
+* Up to 50 prioritized candidates by default, with an `--exhaustive` option for the full sorted list
+* Deduplicated output, overwritten on each run
+
+The default limit is not a safe attempt count. Review and select candidates based on the engagement's rules and applicable lockout policies.
 
 ## Licence
 

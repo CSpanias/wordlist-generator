@@ -16,7 +16,8 @@ It is a wordlist generator, not a spraying tool: it does not connect to any targ
 * Optional seasonal/monthly terms
 * A bundled, small set of generic passwords seen across most engagements
 * Password policy filtering (minimum/maximum length, AD-style 3-of-4 complexity)
-* Deduplicated, sorted, idempotent output (safe to re-run without accumulating duplicates)
+* Up to 50 prioritized candidates by default, with an `--exhaustive` option for the full sorted list
+* Deduplicated output, overwritten on each run
 
 ## Installation
 
@@ -78,6 +79,7 @@ wordlist-generator \
 ```
 
 Before using the generated wordlist against a live target, read [Safe Password Spraying](docs/background/safe-spraying.md): lockout thresholds, Fine-Grained Password Policies, and `badPwdCount` replication behaviour all affect how many candidates you can safely try per account.
+The 50-candidate limit is not a safe attempt count. Review and select candidates according to the engagement's rules and applicable lockout policies.
 
 For full option documentation, see:
 

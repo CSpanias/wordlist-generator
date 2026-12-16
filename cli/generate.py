@@ -75,6 +75,7 @@ def run_generate(args):
         include_seasons=args.seasons,
         include_months=args.months,
         policy=policy,
+        exhaustive=args.exhaustive,
     )
 
     info("Generating wordlist...")

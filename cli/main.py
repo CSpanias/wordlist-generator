@@ -14,7 +14,12 @@ from textwrap import dedent
 from rich_argparse import RawDescriptionRichHelpFormatter
 
 from cli.generate import run_generate
-from common.constants import DEFAULT_SPECIAL_CHARS, DEFAULT_SUFFIXES, DEFAULT_YEARS_BACK
+from common.constants import (
+    DEFAULT_MAX_CANDIDATES,
+    DEFAULT_SPECIAL_CHARS,
+    DEFAULT_SUFFIXES,
+    DEFAULT_YEARS_BACK,
+)
 
 
 def main():
@@ -149,6 +154,12 @@ def main():
         "--no-common-passwords",
         action="store_true",
         help="Exclude the bundled generic password list",
+    )
+
+    optional_parser.add_argument(
+        "--exhaustive",
+        action="store_true",
+        help=f"Generate all variants instead of at most {DEFAULT_MAX_CANDIDATES} prioritized candidates",
     )
 
     optional_parser.add_argument(

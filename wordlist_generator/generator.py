@@ -8,12 +8,14 @@ deduplicated, policy-filtered list of password candidates.
 
 from dataclasses import dataclass, field
 
+from common.constants import DEFAULT_MAX_CANDIDATES
 from wordlist_generator.data import (
     COMMON_BASE_PASSWORDS,
     INDUSTRY_TERMS,
     MONTHS,
     SEASONS,
 )
+from wordlist_generator.policy import PasswordPolicy
 from wordlist_generator.transform import (
     case_variants,
     leet_variant,
@@ -68,6 +70,10 @@ class GeneratorOptions:
 
         policy (PasswordPolicy | None):
             Optional policy used to filter the final candidate set.
+
+        exhaustive (bool):
+            Generate all variants in alphabetical order rather than a
+            compact, prioritized list.
     """
 
     company: str | None = None
@@ -82,7 +88,8 @@ class GeneratorOptions:
     include_common_passwords: bool = True
     include_seasons: bool = False
     include_months: bool = False
-    policy: object = None
+    policy: PasswordPolicy | None = None
+    exhaustive: bool = False
 
 
 def _identity_terms(options):
@@ -121,9 +128,47 @@ def _expand_term(word, *, case, leet):
     return variants
 
 
+def _compact_candidates(options):
+    """Yield candidates in a deterministic, heuristic priority order."""
+
+    terms = [(term, False) for term in _identity_terms(options)]
+    terms.extend((term, True) for term in _seasonal_terms(options))
+    years = [year for year in reversed(options.years) if year]
+    suffixes = [suffix for suffix in options.suffixes if suffix]
+    specials = [special for special in options.special_chars if special]
+
+    patterns = []
+    for year in years:
+        if specials:
+            patterns.append((year, specials[0], True))
+        patterns.append((year, "", True))
+    for suffix in suffixes:
+        if specials:
+            patterns.append((suffix, specials[0], False))
+        patterns.append((suffix, "", False))
+    patterns.append(("", "", True))
+    for special in specials[1:]:
+        patterns.extend((year, special, True) for year in years)
+        patterns.extend((suffix, special, False) for suffix in suffixes)
+    patterns.extend(("", special, True) for special in specials)
+
+    case_count = 4 if options.include_case_variants else 1
+    variant_count = case_count * (2 if options.include_leet else 1)
+    for index in range(variant_count):
+        for suffix, special, include_seasonal in patterns:
+            for term, seasonal in terms:
+                if seasonal and not include_seasonal:
+                    continue
+                variants = (term, term.capitalize(), term.lower(), term.upper())
+                variant = variants[index % case_count]
+                if index >= case_count:
+                    variant = leet_variant(variant)
+                yield f"{variant}{suffix}{special}"
+
+
 def generate(options):
     """
-    Generate a deduplicated, sorted list of password candidates.
+    Generate a deduplicated list of password candidates.
 
     Args:
         options (GeneratorOptions):
@@ -131,9 +176,23 @@ def generate(options):
 
     Returns:
         list[str]:
-            Sorted, deduplicated password candidates, filtered by
-            options.policy when supplied.
+            Prioritized and capped by default, or sorted and uncapped
+            in exhaustive mode, filtered by options.policy when supplied.
     """
+
+    if not options.exhaustive:
+        seen = set()
+        candidates = []
+        for candidate in _compact_candidates(options):
+            if candidate in seen or (
+                options.policy is not None and not options.policy.matches(candidate)
+            ):
+                continue
+            seen.add(candidate)
+            candidates.append(candidate)
+            if len(candidates) == DEFAULT_MAX_CANDIDATES:
+                break
+        return candidates
 
     candidates = set()
 
