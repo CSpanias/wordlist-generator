@@ -9,9 +9,9 @@
 Generic breach-derived wordlists rarely reflect how a specific organisation actually builds passwords. Real-world passwords are frequently derived from:
 
 * the company name and common suffixes (`Acme1`, `Acme123!`)
-* the office location or area code
-* common job titles
-* the current year, and a handful of years around it
+* the office location
+* the target's industry/sector (e.g. `Hospital`, `University`)
+* the current year, and a handful of years before it
 * seasonal/monthly rotation patterns (`Summer2026`, `January2026`)
 * leetspeak substitutions of the above (`@cme2026!`)
 
@@ -19,9 +19,9 @@ Generic breach-derived wordlists rarely reflect how a specific organisation actu
 
 ## Key Features
 
-* Target-specific term expansion: company, job, location, area code, and arbitrary extra words
+* Target-specific term expansion: company, industry/sector (with bundled sector terms), location, and arbitrary extra words
 * Case variants (lower/Capitalised/UPPER) and single-pass leetspeak substitutions
-* Configurable suffixes, special characters, and a year range around a base year
+* Configurable suffixes, special characters, and a configurable range of years up to a base year
 * Optional seasonal/monthly terms
 * A bundled, small set of generic passwords seen across most engagements
 * Password policy filtering (minimum/maximum length, AD-style 3-of-4 complexity)

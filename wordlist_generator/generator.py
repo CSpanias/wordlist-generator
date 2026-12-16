@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from wordlist_generator.data import (
     COMMON_BASE_PASSWORDS,
+    INDUSTRY_TERMS,
     MONTHS,
     SEASONS,
 )
@@ -30,14 +31,13 @@ class GeneratorOptions:
         company (str | None):
             Target company/organisation name.
 
-        job (str | None):
-            Common job title at the target.
+        industry (str | None):
+            Target industry/sector, e.g. "healthcare" or "education".
+            When it matches a bundled sector, related terms are added
+            automatically; otherwise it is used as a plain term.
 
         location (str | None):
             Target office/city location.
-
-        area_code (str | None):
-            Local area code or postcode fragment.
 
         extra_words (list[str]):
             Additional engagement-specific terms (e.g. product names).
@@ -71,9 +71,8 @@ class GeneratorOptions:
     """
 
     company: str | None = None
-    job: str | None = None
+    industry: str | None = None
     location: str | None = None
-    area_code: str | None = None
     extra_words: list[str] = field(default_factory=list)
     years: list[str] = field(default_factory=list)
     suffixes: list[str] = field(default_factory=list)
@@ -90,9 +89,12 @@ def _identity_terms(options):
     """Return the free-text terms that get the full suffix/special treatment."""
 
     terms = []
-    for term in (options.company, options.job, options.location):
+    for term in (options.company, options.location):
         if term:
             terms.append(term)
+    if options.industry:
+        terms.append(options.industry)
+        terms.extend(INDUSTRY_TERMS.get(options.industry.casefold(), []))
     terms.extend(word for word in options.extra_words if word)
     if options.include_common_passwords:
         terms.extend(COMMON_BASE_PASSWORDS)
@@ -136,8 +138,6 @@ def generate(options):
     candidates = set()
 
     suffixes = list(options.suffixes) + list(options.years)
-    if options.area_code:
-        suffixes.append(options.area_code)
 
     for term in _identity_terms(options):
         for variant in _expand_term(

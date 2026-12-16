@@ -28,16 +28,16 @@ def _load_words_file(path):
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
 
 
-def _year_range(year, years_back, years_forward):
-    """Return the configured year plus years_back/years_forward around it."""
+def _year_range(year, years_back):
+    """Return the configured year plus years_back years before it."""
 
     base = int(year)
-    return [str(base + offset) for offset in range(-years_back, years_forward + 1)]
+    return [str(base - offset) for offset in range(years_back, -1, -1)]
 
 
 def run_generate(args):
     """
-    Execute the generate command.
+    Generate a wordlist from the parsed command-line arguments.
 
     Args:
         args (argparse.Namespace):
@@ -51,7 +51,7 @@ def run_generate(args):
     if args.extra_words_file:
         extra_words.extend(_load_words_file(args.extra_words_file))
 
-    years = _year_range(args.year, args.years_back, args.years_forward) if args.year else []
+    years = _year_range(args.year, args.years_back) if args.year else []
 
     policy = None
     if args.min_length > 1 or args.max_length is not None or args.require_complexity:
@@ -63,9 +63,8 @@ def run_generate(args):
 
     options = GeneratorOptions(
         company=args.company,
-        job=args.job,
+        industry=args.industry,
         location=args.location,
-        area_code=args.area_code,
         extra_words=extra_words,
         years=years,
         suffixes=_split_csv(args.suffixes),

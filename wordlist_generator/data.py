@@ -40,3 +40,18 @@ COMMON_BASE_PASSWORDS = [
     "Summer",
     "Winter",
 ]
+
+# Bundled terms for common industries/sectors, added alongside the literal
+# --industry value when it matches one of these keys (case-insensitive).
+# Covers terms employees in that sector commonly weave into passwords
+# beyond the organisation's own name. Unrecognised --industry values are
+# still used as a plain freeform term.
+INDUSTRY_TERMS = {
+    "healthcare": ["Hospital", "Nurse", "Patient", "Clinic", "Doctor"],
+    "education": ["University", "College", "Student", "School", "Campus"],
+    "finance": ["Bank", "Finance", "Money", "Trading", "Invest"],
+    "government": ["Council", "Government", "Public", "Service"],
+    "retail": ["Retail", "Store", "Shop", "Customer"],
+    "technology": ["Tech", "Software", "Cloud", "Data"],
+    "manufacturing": ["Factory", "Production", "Industrial"],
+}

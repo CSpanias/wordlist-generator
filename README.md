@@ -2,7 +2,7 @@
 
 ## Overview
 
-`wordlist-generator` is a target-specific candidate wordlist generator for authorized password assessments. It expands a small set of target terms (company, job, location, dates, etc.) into realistic, deduplicated password candidates and can filter them against a real password policy.
+`wordlist-generator` is a target-specific candidate wordlist generator for authorized password assessments. It expands a small set of target terms (company, industry/sector, location, dates, etc.) into realistic, deduplicated password candidates and can filter them against a real password policy.
 
 It is a wordlist generator, not a spraying tool: it does not connect to any target or send authentication attempts.
 
@@ -10,9 +10,9 @@ It is a wordlist generator, not a spraying tool: it does not connect to any targ
 
 ## Key Features
 
-* Target-specific term expansion: company, job, location, area code, and arbitrary extra words
+* Target-specific term expansion: company, industry/sector (with bundled sector terms), location, and arbitrary extra words
 * Case variants (lower/Capitalised/UPPER) and single-pass leetspeak substitutions
-* Configurable suffixes, special characters, and a year range around a base year
+* Configurable suffixes, special characters, and a configurable range of years up to a base year
 * Optional seasonal/monthly terms
 * A bundled, small set of generic passwords seen across most engagements
 * Password policy filtering (minimum/maximum length, AD-style 3-of-4 complexity)
@@ -66,11 +66,10 @@ python -m pytest tests
 ## Quick Start
 
 ```bash
-wordlist-generator generate \
+wordlist-generator \
     -C Northwind \
-    -J Engineer \
+    -I healthcare \
     -L London \
-    -A 020 \
     -Y 2026 \
     --seasons \
     --min-length 10 \
